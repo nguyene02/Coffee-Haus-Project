@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a9c8eb">
+  <meta name="description" content="Explore coffee, lattes, chai, and cozy drinks from The Coffee Haus.">
+  <title>Drinks Menu | The Coffee Haus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body class="menu-page">
+  <header class="site-header">
+    <a class="brand" href="index.html#home" aria-label="The Coffee Haus home">
+      <img src="images/logo.png" alt="The Coffee Haus">
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+      <span></span><span></span><span></span>
+      <span class="sr-only">Open navigation</span>
+    </button>
+    <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
+      <a href="about.html">About</a>
+      <a href="menu.html" aria-current="page">Menu</a>
+      <a href="Maps/contact.html">Contact</a>
+      <a class="cart-link" href="checkout.html" aria-label="Shopping cart">
+        <img src="images/_%20(35).jpeg" alt="">
+      </a>
+    </nav>
+  </header>
+
+  <main class="menu-main">
+    <h1>MENU</h1>
+    <p class="menu-category">Drinks</p>
+
+    <div class="menu-row-wrap">
+      <button class="menu-arrow menu-arrow-left" type="button" data-menu-row="coffee" data-direction="previous" aria-label="Move drinks to the left"></button>
+      <section class="menu-row" data-menu-row-content="coffee" aria-label="Coffee and specialty drinks" aria-live="polite">
+        <article class="menu-item menu-item-house-drip">
+          <div class="menu-item-image drink-sheet drink-sheet-one" role="img" aria-label="House drip coffee"></div>
+          <h2>House Drip Coffee</h2><p>(The Morning Purr)</p>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-image drink-sheet drink-sheet-two" role="img" aria-label="Caramel vanilla latte"></div>
+          <h2>Caramel Vanilla Latte</h2><p>(The Calico)</p>
+        </article>
+        <article class="menu-item">
+          <a class="menu-item-link" href="hot-chocolate.html" aria-label="View Hot Chocolate — Purr-fect Velvet Cocoa">
+            <div class="menu-item-image drink-single drink-hot-chocolate" role="img" aria-label="Hot chocolate with marshmallows"></div>
+            <h2>Hot Chocolate</h2><p>(Purr-fect Velvet Cocoa)</p>
+          </a>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-image drink-sheet drink-sheet-three" role="img" aria-label="The Biscuit Maker iced latte"></div>
+          <h2>The Biscuit Maker</h2><p>(Brown sugar, cinnamon, and vanilla oat latte)</p>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-image drink-sheet drink-sheet-four" role="img" aria-label="The Steel City Stray iced latte"></div>
+          <h2>The Steel City Stray</h2><p>(Smoky maple bourbon vanilla latte)</p>
+        </article>
+      </section>
+      <button class="menu-arrow menu-arrow-right" type="button" data-menu-row="coffee" data-direction="next" aria-label="Move drinks to the right"></button>
+    </div>
+
+    <div class="menu-row-wrap">
+      <button class="menu-arrow menu-arrow-left" type="button" data-menu-row="iced" data-direction="previous" aria-label="Move iced drinks to the left"></button>
+      <section class="menu-row" data-menu-row-content="iced" aria-label="Iced and tea drinks" aria-live="polite">
+        <article class="menu-item">
+          <div class="menu-item-image drink-sheet drink-sheet-five" role="img" aria-label="Cold brew"></div>
+          <h2>Cold Brew</h2><p>(The Midnight Stretch)</p>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-image drink-sheet drink-sheet-six" role="img" aria-label="Dirty matcha latte"></div>
+          <h2>Dirty Matcha Latte</h2><p>(Matcha + espresso, with choice of milk)</p>
+        </article>
+        <article class="menu-item">
+          <a class="menu-item-link" href="hot-chai.html" aria-label="View Hot Chai Latte — Cozy Tabby Spiced Chai">
+            <div class="menu-item-image drink-single drink-hot-chai" role="img" aria-label="Hot chai latte"></div>
+            <h2>Hot Chai Latte</h2><p>(Cozy Tabby Spiced Chai)</p>
+          </a>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-image drink-sheet drink-sheet-seven" role="img" aria-label="Maple cinnamon latte"></div>
+          <h2>Maple Cinnamon Latte</h2><p>(The Ginger Tabby)</p>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-image drink-sheet drink-sheet-eight" role="img" aria-label="The Lehigh Valley Lounger"></div>
+          <h2>The Lehigh Valley Lounger</h2><p>(Caramel apple cider maple cold brew)</p>
+        </article>
+      </section>
+      <button class="menu-arrow menu-arrow-right" type="button" data-menu-row="iced" data-direction="next" aria-label="Move iced drinks to the right"></button>
+    </div>
+  </main>
+</body>
+</html>

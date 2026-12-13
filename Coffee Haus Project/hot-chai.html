@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a9c8eb">
+  <meta name="description" content="Enjoy the Cozy Tabby Spiced Chai, aromatic tea with warming spices and steamed milk.">
+  <title>Hot Chai Latte | The Coffee Haus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body class="hot-chai-page">
+  <header class="site-header">
+    <a class="brand" href="index.html#home" aria-label="The Coffee Haus home">
+      <img src="images/logo.png" alt="The Coffee Haus">
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+      <span></span><span></span><span></span>
+      <span class="sr-only">Open navigation</span>
+    </button>
+    <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
+      <a href="about.html">About</a>
+      <a href="menu.html" aria-current="page">Menu</a>
+      <a href="Maps/contact.html">Contact</a>
+      <a class="cart-link" href="checkout.html" aria-label="Shopping cart">
+        <img src="images/_%20(35).jpeg" alt="">
+      </a>
+    </nav>
+  </header>
+
+  <main class="hot-chocolate-main">
+    <section class="hot-chocolate-product" aria-labelledby="hot-chai-title">
+      <div class="hot-chocolate-image hot-chai-image">
+        <img class="hot-chai-photo" src="images/_%20(44).jpeg" alt="A cup of hot chai latte topped with cinnamon">
+      </div>
+      <div class="hot-chocolate-copy">
+        <h1 id="hot-chai-title">Hot Chai Latte<br><span>(Cozy Tabby Spiced Chai)</span></h1>
+        <p>Aromatic black tea steeped with warming spices—cinnamon, cardamom, ginger, and clove—lightly sweetened with wildflower honey and finished with velvety steamed milk. Smooth, spiced, and soothing from the first sip to the last. <em>(Available hot or iced; oat or almond milk +$0.25.)</em></p>
+        <div class="hot-chocolate-sizes hot-chocolate-sizes-two" role="group" aria-label="Add hot chai latte to your cart">
+          <button type="button" data-cart-add data-cart-id="hot-chai-12" data-cart-name="Hot Chai Latte (12oz)" data-cart-price="4.50" data-cart-image="images/_%20(44).jpeg">$4.50 (12oz)</button>
+          <button type="button" data-cart-add data-cart-id="hot-chai-16" data-cart-name="Hot Chai Latte (16oz)" data-cart-price="5.00" data-cart-image="images/_%20(44).jpeg">$5.00 (16oz)</button>
+        </div>
+        <p class="cart-feedback" data-cart-feedback aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

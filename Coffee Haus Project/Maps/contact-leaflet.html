@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us</title>
+
+  <!-- Leaflet (free, no API key) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <style>
+    #map { width: 100%; height: 100%; }
+
+    /* MAP COLORS: warm coffee tint on the map tiles only (icon keeps its own colors).
+       Tweak sepia (warmth), saturate (color strength), brightness to taste. */
+    .leaflet-tile-pane { filter: grayscale(1) sepia(.55) saturate(1.3) hue-rotate(-8deg) brightness(1.02) contrast(.95); }
+
+    /* Leaflet controls + popup in the coffee palette */
+    .leaflet-container { background: var(--cream); font: inherit; }
+    .leaflet-bar a { background: var(--foam); color: var(--espresso); border-bottom-color: #e6d6c3; }
+    .leaflet-bar a:hover { background: var(--cream); color: var(--roast); }
+    .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--foam); color: var(--ink); }
+    .leaflet-popup-content-wrapper { border: 1px solid var(--latte); }
+    .leaflet-control-attribution { background: rgba(255,250,243,.85) !important; color: var(--muted); }
+    .leaflet-control-attribution a { color: var(--roast); }
+
+    /* soft shadow under the custom icon */
+    .coffee-icon { filter: drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
+
+    /* ---- Coffee theme palette ---- */
+    :root {
+      --espresso: #3b2a20;   /* header, headings */
+      --roast:    #6f4e37;   /* buttons, links */
+      --roast-hi: #8a6345;   /* hover */
+      --latte:    #c8a27c;   /* accents, borders */
+      --cream:    #f3e9dc;   /* page background */
+      --foam:     #fffaf3;   /* cards */
+      --ink:      #2e211a;   /* body text */
+      --muted:    #7a6555;   /* footer, secondary text */
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--espresso);
+      color: var(--cream);
+      padding: 2rem 1rem;
+      border-bottom: 4px solid var(--latte);
+      text-align: center;
+    }
+
+    header h1 { margin: 0; font-size: 2rem; }
+    header p  { margin: .5rem 0 0; opacity: .85; }
+
+    main {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--foam);
+      border: 1px solid #e6d6c3;
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 10px rgba(59,42,32,.08);
+    }
+
+    h2 { margin-top: 0; color: var(--espresso); }
+
+    address { font-style: normal; margin-bottom: 1rem; }
+
+    a { color: var(--roast); }
+    a:hover { color: var(--roast-hi); }
+
+    form label { display: block; margin: .75rem 0 .25rem; font-weight: 600; }
+
+    form input,
+    form textarea {
+      width: 100%;
+      padding: .6rem .75rem;
+      border: 1px solid #d9c4ad;
+      background: #fff;
+      border-radius: 4px;
+      font: inherit;
+    }
+
+    form textarea { min-height: 140px; resize: vertical; }
+
+    form button {
+      margin-top: 1rem;
+      padding: .7rem 1.5rem;
+      background: var(--roast);
+      color: var(--foam);
+      border: 0;
+      border-radius: 4px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    form button:hover { background: var(--roast-hi); }
+
+    form input:focus,
+    form textarea:focus {
+      outline: none;
+      border-color: var(--roast);
+      box-shadow: 0 0 0 3px rgba(200,162,124,.35);
+    }
+
+    /* ---- Responsive Google Map: 500 x 600 max ---- */
+    .map-wrap {
+      width: 100%;
+      max-width: 500px;
+      aspect-ratio: 500 / 600;   /* keeps 5:6 shape as it shrinks */
+      margin: 0 auto;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(59,42,32,.15);
+      border: 1px solid #e6d6c3;
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    /* Side by side: map stretches to match the left card */
+    @media (min-width: 801px) {
+      main { align-items: stretch; }
+      .map-col { display: flex; }
+      .map-col .map-wrap {
+        max-width: none;
+        aspect-ratio: auto;
+        height: 100%;
+        min-height: 400px;
+      }
+    }
+
+    @media (max-width: 800px) {
+      main { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Contact Us</h1>
+    <p>We'd love to hear from you.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Get in Touch</h2>
+      <address>
+        <strong>Our Office</strong><br>
+        74 W Broad St<br>
+        Bethlehem, PA 18018
+      </address>
+      <p>
+        Phone: <a href="tel:+15555555555">(555) 555-5555</a><br>
+        Email: <a href="mailto:info@example.com">info@example.com</a>
+      </p>
+      <p>Hours: Mon–Fri, 9:00 AM – 5:00 PM</p>
+
+      <form action="#" method="post">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+
+    <section class="map-col">
+      <div class="map-wrap">
+        <div id="map" role="region" aria-label="Map of 74 W Broad St, Bethlehem, PA 18018"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Your Company. All rights reserved.
+  </footer>
+
+  <script>
+    // 74 W Broad St, Bethlehem, PA 18018
+    const office = [40.6229, -75.3817];
+
+    const map = L.map('map', { scrollWheelZoom: false }).setView(office, 16);
+
+    // Free OpenStreetMap tiles (no API key). Map colors are set with the
+    // CSS filter on .leaflet-tile-pane in the <style> block above.
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    // Custom icon (round badge, so the anchor is its center)
+    const coffeeIcon = L.icon({
+      iconUrl: '_assets/coffeehaus.svg',
+      iconSize: [44, 44],
+      iconAnchor: [22, 22],
+      popupAnchor: [0, -24],
+      className: 'coffee-icon'
+    });
+
+    L.marker(office, { icon: coffeeIcon, title: 'Coffeehaus' })
+      .addTo(map)
+      .bindPopup('<strong>Coffeehaus</strong><br>74 W Broad St<br>Bethlehem, PA 18018<br>' +
+                 '<a href="https://www.google.com/maps/dir/?api=1&destination=74+W+Broad+St,+Bethlehem,+PA+18018" target="_blank" rel="noopener">Get directions</a>');
+
+    // Leaflet needs a resize nudge when its container size changes (column stack/unstack)
+    // and re-center so the icon stays in the middle
+    new ResizeObserver(() => {
+      map.invalidateSize();
+      map.setView(office, map.getZoom(), { animate: false });
+    }).observe(document.getElementById('map'));
+  </script>
+
+</body>
+</html>

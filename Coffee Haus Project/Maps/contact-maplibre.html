@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us</title>
+
+  <!-- MapLibre GL JS (free, open source) + OpenFreeMap vector tiles (no API key) -->
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+
+  <style>
+    #map { width: 100%; height: 100%; }
+
+    /* Custom icon marker */
+    .coffee-icon {
+      width: 44px;
+      height: 44px;
+      cursor: pointer;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,.35));
+    }
+
+    /* MapLibre controls + popup in the coffee palette */
+    .maplibregl-map { font: inherit; }
+    .maplibregl-ctrl-group { background: var(--foam); border: 1px solid #e6d6c3; box-shadow: 0 1px 4px rgba(59,42,32,.15) !important; }
+    .maplibregl-ctrl-group button + button { border-top-color: #e6d6c3; }
+    .maplibregl-ctrl-group button:hover { background: var(--cream) !important; }
+    .maplibregl-popup-content { background: var(--foam); color: var(--ink); border: 1px solid var(--latte); border-radius: 8px; padding: 12px 16px; box-shadow: 0 3px 12px rgba(59,42,32,.2); }
+    .maplibregl-popup-anchor-bottom .maplibregl-popup-tip { border-top-color: var(--foam); }
+    .maplibregl-popup-anchor-top .maplibregl-popup-tip { border-bottom-color: var(--foam); }
+    .maplibregl-popup-close-button { color: var(--muted); font-size: 18px; padding: 0 6px; }
+    .maplibregl-ctrl-attrib { background: rgba(255,250,243,.85) !important; color: var(--muted); }
+    .maplibregl-ctrl-attrib a { color: var(--roast); }
+
+    /* ---- Coffee theme palette ---- */
+    :root {
+      --espresso: #3b2a20;   /* header, headings */
+      --roast:    #6f4e37;   /* buttons, links */
+      --roast-hi: #8a6345;   /* hover */
+      --latte:    #c8a27c;   /* accents, borders */
+      --cream:    #f3e9dc;   /* page background */
+      --foam:     #fffaf3;   /* cards */
+      --ink:      #2e211a;   /* body text */
+      --muted:    #7a6555;   /* footer, secondary text */
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--espresso);
+      color: var(--cream);
+      padding: 2rem 1rem;
+      border-bottom: 4px solid var(--latte);
+      text-align: center;
+    }
+
+    header h1 { margin: 0; font-size: 2rem; }
+    header p  { margin: .5rem 0 0; opacity: .85; }
+
+    main {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--foam);
+      border: 1px solid #e6d6c3;
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 10px rgba(59,42,32,.08);
+    }
+
+    h2 { margin-top: 0; color: var(--espresso); }
+
+    address { font-style: normal; margin-bottom: 1rem; }
+
+    a { color: var(--roast); }
+    a:hover { color: var(--roast-hi); }
+
+    form label { display: block; margin: .75rem 0 .25rem; font-weight: 600; }
+
+    form input,
+    form textarea {
+      width: 100%;
+      padding: .6rem .75rem;
+      border: 1px solid #d9c4ad;
+      background: #fff;
+      border-radius: 4px;
+      font: inherit;
+    }
+
+    form textarea { min-height: 140px; resize: vertical; }
+
+    form button {
+      margin-top: 1rem;
+      padding: .7rem 1.5rem;
+      background: var(--roast);
+      color: var(--foam);
+      border: 0;
+      border-radius: 4px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    form button:hover { background: var(--roast-hi); }
+
+    form input:focus,
+    form textarea:focus {
+      outline: none;
+      border-color: var(--roast);
+      box-shadow: 0 0 0 3px rgba(200,162,124,.35);
+    }
+
+    /* ---- Responsive Google Map: 500 x 600 max ---- */
+    .map-wrap {
+      width: 100%;
+      max-width: 500px;
+      aspect-ratio: 500 / 600;   /* keeps 5:6 shape as it shrinks */
+      margin: 0 auto;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(59,42,32,.15);
+      border: 1px solid #e6d6c3;
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    /* Side by side: map stretches to match the left card */
+    @media (min-width: 801px) {
+      main { align-items: stretch; }
+      .map-col { display: flex; }
+      .map-col .map-wrap {
+        max-width: none;
+        aspect-ratio: auto;
+        height: 100%;
+        min-height: 400px;
+      }
+    }
+
+    @media (max-width: 800px) {
+      main { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Contact Us</h1>
+    <p>We'd love to hear from you.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Get in Touch</h2>
+      <address>
+        <strong>Our Office</strong><br>
+        74 W Broad St<br>
+        Bethlehem, PA 18018
+      </address>
+      <p>
+        Phone: <a href="tel:+15555555555">(555) 555-5555</a><br>
+        Email: <a href="mailto:info@example.com">info@example.com</a>
+      </p>
+      <p>Hours: Mon–Fri, 9:00 AM – 5:00 PM</p>
+
+      <form action="#" method="post">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+
+    <section class="map-col">
+      <div class="map-wrap">
+        <div id="map" role="region" aria-label="Map of 74 W Broad St, Bethlehem, PA 18018"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Your Company. All rights reserved.
+  </footer>
+
+  <script>
+    // 74 W Broad St, Bethlehem, PA 18018  (MapLibre uses [longitude, latitude])
+    const office = [-75.3817, 40.6229];
+
+    // ---- MAP COLORS: change these to restyle the whole map ----
+    const coffee = {
+      land:      '#f3e9dc',   // background / land
+      residential:'#efe2d1',
+      park:      '#dfd6b8',   // parks, woods (muted olive-latte)
+      water:     '#b9cfd4',   // soft dusty blue so water still reads as water
+      building:  '#e4d3be',
+      buildingOutline: '#d6c0a6',
+      roadMinor: '#ffffff',
+      roadMajor: '#e8cfae',   // latte
+      roadCasing:'#d4b693',
+      highway:   '#c8a27c',
+      rail:      '#cdb9a3',
+      boundary:  '#b49a82',
+      label:     '#3b2a20',   // espresso text
+      labelSoft: '#7a6555',
+      halo:      '#fffaf3'
+    };
+
+    const map = new maplibregl.Map({
+      container: 'map',
+      style: 'https://tiles.openfreemap.org/styles/positron',
+      center: office,
+      zoom: 16,
+      attributionControl: { compact: true }
+    });
+
+    map.scrollZoom.disable();   // don't hijack page scrolling
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+
+    // Repaint the base style's layers in coffee colors
+    function paint(id, prop, value) {
+      if (map.getLayer(id)) map.setPaintProperty(id, prop, value);
+    }
+
+    map.on('style.load', () => {   // recolor as soon as the style is ready
+      paint('background', 'background-color', coffee.land);
+      paint('landuse_residential', 'fill-color', coffee.residential);
+      paint('park', 'fill-color', coffee.park);
+      paint('landcover_wood', 'fill-color', coffee.park);
+      paint('water', 'fill-color', coffee.water);
+      paint('waterway', 'line-color', coffee.water);
+      paint('building', 'fill-color', coffee.building);
+      paint('building', 'fill-outline-color', coffee.buildingOutline);
+      paint('aeroway-area', 'fill-color', coffee.residential);
+
+      for (const layer of map.getStyle().layers) {
+        const id = layer.id;
+        if (layer.type === 'line') {
+          if (id.includes('casing'))                      paint(id, 'line-color', coffee.roadCasing);
+          else if (id.includes('motorway'))               paint(id, 'line-color', coffee.highway);
+          else if (id.includes('major'))                  paint(id, 'line-color', coffee.roadMajor);
+          else if (id.includes('minor') || id.includes('path') || id.includes('pier'))
+                                                          paint(id, 'line-color', coffee.roadMinor);
+          else if (id.includes('railway'))                paint(id, 'line-color', coffee.rail);
+          else if (id.includes('boundary'))               paint(id, 'line-color', coffee.boundary);
+        }
+        if (layer.type === 'symbol' && layer.paint && 'text-color' in layer.paint) {
+          const soft = id.includes('highway') || id.includes('water');
+          paint(id, 'text-color', soft ? coffee.labelSoft : coffee.label);
+          paint(id, 'text-halo-color', coffee.halo);
+        }
+      }
+    });
+
+    // Custom icon marker (round badge, so it's centered on the address)
+    const el = document.createElement('img');
+    el.src = '_assets/coffeehaus.svg';
+    el.alt = 'Coffeehaus';
+    el.className = 'coffee-icon';
+
+    const popup = new maplibregl.Popup({ offset: 26, closeButton: true })
+      .setHTML('<strong>Coffeehaus</strong><br>74 W Broad St<br>Bethlehem, PA 18018<br>' +
+               '<a href="https://www.google.com/maps/dir/?api=1&destination=74+W+Broad+St,+Bethlehem,+PA+18018" target="_blank" rel="noopener">Get directions</a>');
+
+    new maplibregl.Marker({ element: el, anchor: 'center' })
+      .setLngLat(office)
+      .setPopup(popup)
+      .addTo(map);
+
+    // Keep the map sized and centered when the column layout changes
+    new ResizeObserver(() => {
+      map.resize();
+      map.setCenter(office);
+    }).observe(document.getElementById('map'));
+  </script>
+
+</body>
+</html>

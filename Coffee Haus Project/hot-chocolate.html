@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a9c8eb">
+  <meta name="description" content="Meet the Purr-fect Velvet Cocoa, a rich, cozy hot chocolate from The Coffee Haus.">
+  <title>Hot Chocolate | The Coffee Haus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body class="hot-chocolate-page">
+  <header class="site-header">
+    <a class="brand" href="index.html#home" aria-label="The Coffee Haus home">
+      <img src="images/logo.png" alt="The Coffee Haus">
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+      <span></span><span></span><span></span>
+      <span class="sr-only">Open navigation</span>
+    </button>
+    <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
+      <a href="about.html">About</a>
+      <a href="menu.html" aria-current="page">Menu</a>
+      <a href="Maps/contact.html">Contact</a>
+      <a class="cart-link" href="checkout.html" aria-label="Shopping cart">
+        <img src="images/_%20(35).jpeg" alt="">
+      </a>
+    </nav>
+  </header>
+
+  <main class="hot-chocolate-main">
+    <section class="hot-chocolate-product" aria-labelledby="hot-chocolate-title">
+      <div class="hot-chocolate-image">
+        <img src="images/_%20(46).jpeg" alt="A cup of hot chocolate topped with whipped cream and chocolate shavings">
+      </div>
+      <div class="hot-chocolate-copy">
+        <h1 id="hot-chocolate-title">Hot Chocolate<br><span>(Purr-fect Velvet Cocoa)</span></h1>
+        <p>Rich, velvety dark and milk chocolate melted into creamy steamed milk, topped with a swirl of fluffy whipped cream and a light dusting of cocoa. Pure comfort in a mug—made to bring you a calm and cozy feeling everyday.</p>
+        <div class="hot-chocolate-sizes" role="group" aria-label="Add hot chocolate to your cart">
+          <button type="button" data-cart-add data-cart-id="hot-chocolate-8" data-cart-name="Hot Chocolate (8oz Kids')" data-cart-price="2.75" data-cart-image="images/_%20(46).jpeg">(8oz Kids': $2.75)</button>
+          <button type="button" data-cart-add data-cart-id="hot-chocolate-12" data-cart-name="Hot Chocolate (12oz)" data-cart-price="3.75" data-cart-image="images/_%20(46).jpeg">$3.75 (12oz)</button>
+          <button type="button" data-cart-add data-cart-id="hot-chocolate-16" data-cart-name="Hot Chocolate (16oz)" data-cart-price="4.25" data-cart-image="images/_%20(46).jpeg">$4.25 (16oz)</button>
+        </div>
+        <p class="cart-feedback" data-cart-feedback aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
